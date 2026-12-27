@@ -12,8 +12,10 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
+      - run: unzip -qo 'AngelGuardian-mod*.zip'
       - run: chmod +x gradlew && ./gradlew build
+        working-directory: angelguardian
       - uses: actions/upload-artifact@v4
         with:
           name: angelguardian-jar
-          path: build/libs/*.jar
+          path: angelguardian/build/libs/*.jar
